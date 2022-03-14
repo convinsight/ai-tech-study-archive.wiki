@@ -13,6 +13,8 @@
   
 **Object detection**  
 * [Overview](https://github.com/convinsight/ai-tech-study-archive/wiki/Object-detection-Overview)  
+* [Single-stage detector](https://github.com/convinsight/ai-tech-study-archive/wiki/Single-stage-detector)  
+* [Two-stage detector](https://github.com/convinsight/ai-tech-study-archive/wiki/Two-stage-detector)  
     
 **Human Pose Estimation**    
    
