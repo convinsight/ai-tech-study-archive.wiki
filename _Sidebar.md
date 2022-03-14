@@ -3,7 +3,12 @@
 * [Home](https://github.com/convinsight/ai-tech-study-archive/wiki)    
 
 **Image Classification**   
-* [Overview](https://github.com/convinsight/ai-tech-study-archive/wiki/Image-Classification-Overview)
+* [Overview](https://github.com/convinsight/ai-tech-study-archive/wiki/Image-Classification-Overview)   
+* [AlexNet](https://github.com/convinsight/ai-tech-study-archive/wiki/AlexNet)   
+* [VGGNet](https://github.com/convinsight/ai-tech-study-archive/wiki/VGGNet)   
+* [GoogLeNet](https://github.com/convinsight/ai-tech-study-archive/wiki/GoogLeNet)   
+* [ResNet](https://github.com/convinsight/ai-tech-study-archive/wiki/ResNet)   
+
    
 **Segmentation**   
 * [Overview](https://github.com/convinsight/ai-tech-study-archive/wiki/Segmentation-Overview)   
