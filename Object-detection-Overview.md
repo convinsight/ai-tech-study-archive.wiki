@@ -1,1 +1,3 @@
-### Object Detection Overview
+### Object Detection Overview   
+ - Single-stage detector  
+ - Two-stage detector
