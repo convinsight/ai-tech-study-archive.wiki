@@ -3,7 +3,7 @@
 * [Home](https://github.com/convinsight/ai-tech-study-archive/wiki)    
 
 **Image Classification**   
-* [Overview](https://github.com/convinsight/ai-tech-study-archive/wiki/Image-Classification-Overview)
+* [Overview](https://github.com/convinsight/ai-tech-study-archive/wiki/Overview)
    
 **Segmentation**    
 * [Semantic segmentation](https://github.com/convinsight/ai-tech-study-archive/wiki/Semantic-segmentation)   
