@@ -7,8 +7,7 @@
 * [AlexNet](https://github.com/convinsight/ai-tech-study-archive/wiki/AlexNet)   
 * [VGGNet](https://github.com/convinsight/ai-tech-study-archive/wiki/VGGNet)   
 * [GoogLeNet](https://github.com/convinsight/ai-tech-study-archive/wiki/GoogLeNet)   
-* [ResNet](https://github.com/convinsight/ai-tech-study-archive/wiki/ResNet)   
-* [Aa](https://github.com/convinsight/ai-tech-study-archive/wiki/A)   
+* [ResNet](https://github.com/convinsight/ai-tech-study-archive/wiki/ResNet)      
 
    
 **Segmentation**   
