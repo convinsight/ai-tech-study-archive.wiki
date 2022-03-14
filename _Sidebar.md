@@ -9,6 +9,10 @@
 **Object detection**  
     
 **Human Pose Estimation**    
+   
 **CNN Visualization**    
+    
 **Image Generation**    
+    
 **Multi-modal Learning**    
+     
