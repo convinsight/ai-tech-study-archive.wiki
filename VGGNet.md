@@ -9,7 +9,7 @@
 ## Deeper architecture
 - 16, 19 layers
 <details>
-<summary>📎 deeper architecture 가능한 이유 </summary>
+<summary>📎deeper architecture </summary>
 <div markdown="1">       
 
 - 모든 필터 커널의 사이즈를 **3 x 3**으로 설정했기 때문에 네트워크의 깊이를 깊게 만들 수 있었다. 
@@ -22,10 +22,25 @@
 ## Simpler architecture  
 - LRN X
 - 3x3 Convolution + 2x2 max pooling (11x11 Convolution X)
-<details>
-<summary>📎 3x3 convolution ? </summary>
-<div markdown="1">   
 
+
+<details>
+<summary>📎 LRN (Local Response Normalization)</summary>
+<div markdown="1">       
+
+- `ReLU`는 양수의 방향으로는 입력의 값을 그대로 사용합니다. 그렇게 되면, Conv나 Pooling 시 매우 높은 하나의 픽셀값이 주변의 픽셀에 영향을 미치게 됩니다.    
+→ overfitting 우려 (∵ training data에만 feature가 크게 반응했으므로)
+- 이런 부분을 방지(= 한 filter에서만 과도하게 activate 되는 것을 방지)하기 위해서 다른 activation map의 같은 위치에 있는 픽셀끼리 `normalization`을 진행합니다.
+- 참고 : [LRN(Local Response Normalization) 이란 무엇인가?](https://taeguu.tistory.com/29)
+
+</div>
+</details>
+
+
+
+<details>
+<summary>📎 3x3 convolution </summary>
+<div markdown="1">   
 
 <img src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/d55e1998-e0c0-4bab-b8c9-6daa43a65e07/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T145746Z&X-Amz-Expires=86400&X-Amz-Signature=cd7a6455f8d8c78abd2592c1172c1727922969ff4c9ebc2e8e9a1cac851c1440&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject" width ="70%">   
 
@@ -65,11 +80,8 @@
 `Key design choices`
 
 - 3x3 convolution filters with stride 1
-- 2x2 max pooling operations
-
-⇒ Using **many** **3x3 conv layers** instead of a
-**small** number of **larger conv filters**
-
+- 2x2 max pooling operations      
+📌 Using **many** **3x3 conv layers** instead of a **small** number of **larger conv filters**      
 - Keeping receptive field sizes large enough (∵ 작은 kernel size의 conv layer도 많이 쌓으면, receptive field 크기 大)
 - Deeper with more non-linearities
 - Fewer parameters
@@ -80,7 +92,7 @@
 - Subtracting mean RGB values of training images ⇒ normalize
 
 <details>
-<summary>📎 subtracting RGB mean 하는 이유</summary>
+<summary>📎 subtracting RGB mean </summary>
 <div markdown="1">       
 
 - **Mean subtraction**은 가장 일반적인 전처리 형식이다. 이 방법은 데이터의 모든 개별*피쳐*에 **그 평균을 빼는 것**이다. 이에 대한 기하학적 해석은 데이터의 **모든 차원에 대한 분포의 중심을 원점으로 이동**하는 것이다.
