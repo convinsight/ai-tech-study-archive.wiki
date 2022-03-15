@@ -1,5 +1,11 @@
 # VGGNet
 
+<p align="center">
+  <img src="https://github.com/convinsight/ai-tech-study-archive/raw/main/hyunhong/CV_01_Image_Classification_1/README.assets/vgg16-1-e1542731207177.png" width="60%" >
+</p>
+
+
+
 ## Deeper architecture
 - 16, 19 layers
 <details>
@@ -18,18 +24,16 @@
 - 3x3 Convolution + 2x2 max pooling (11x11 Convolution X)
 <details>
 <summary>📎 3x3 convolution ? </summary>
-<div markdown="1">       
-
-<img src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/f62eca42-b15b-48c2-a3a3-dcd1583b5856/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T125913Z&X-Amz-Expires=86400&X-Amz-Signature=366c2c0d464a9e408cf56024d86fdc2c1e22a56e2a0ad8f44ab1397e53c68fef&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject" width ="30%">   
+<div markdown="1">   
 
 
-- Receptive field의 parameter 개수 → 3x3x128x128+3x3x128x128 = 294,912  
+<img src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/d55e1998-e0c0-4bab-b8c9-6daa43a65e07/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T145746Z&X-Amz-Expires=86400&X-Amz-Signature=cd7a6455f8d8c78abd2592c1172c1727922969ff4c9ebc2e8e9a1cac851c1440&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject" width ="70%">   
 
-<img src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/8f60faf9-b4a3-4d9b-9a99-228ffaf72237/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T130011Z&X-Amz-Expires=86400&X-Amz-Signature=167fb717bb59b4a3c3bb02a4fbacde0ed24028773e5eb911679f9f286d2aebb6&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject" width="20%">  
 
-- Receptive field의 parameter 개수 → 5x5x128x128 = 409,600
+📌 Receptive field의 parameter 개수　　　　　　　　　　　　　　　📌 Receptive field의 parameter 개수    
+→ 3x3x128x128+3x3x128x128 = 294,912　　　　　　　　　　　　　→ 5x5x128x128 = 409,600     
 
-⇒ **receptive field의 차원**은 같은데, **parameter 개수**는 3x3 convolution을 적용할 때가(위쪽 그림) 더 적음 
+⇒ **receptive field의 차원**은 같은데, **parameter 개수**는 3x3 convolution을 적용할 때가(왼쪽 그림) 더 적음 
 
 → receptive field의 차원에서 **3x3을 여러 번 쓰는 것**이 효율적      
 
@@ -52,9 +56,7 @@
 
 ## Overall Architecture
 
-<p align="center">
-  <img src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/b15c81c5-486f-4d19-af87-6d2aa6abd4d8/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T035753Z&X-Amz-Expires=86400&X-Amz-Signature=ecf5b78e287225c83d445dbf39ee1bb19877c99847014bb18160895cde662895&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject" width="20%"/>
-</p>
+<img align="left" width="18%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/b15c81c5-486f-4d19-af87-6d2aa6abd4d8/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T035753Z&X-Amz-Expires=86400&X-Amz-Signature=ecf5b78e287225c83d445dbf39ee1bb19877c99847014bb18160895cde662895&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
 
 `output`
 
