@@ -15,8 +15,8 @@ Inception module에서는 하나의 layer에 이처럼 filter를 여러 개 사�
 GoogLeNet에서 사용된 inception module은 그림과 같이 1x1 Conv layer가 추가된다.<br>
 1x1 convolution layer는 "bottle neck" layer로써<br>
 일반적으로 channel을 늘리는 방향으로 작용하는 Conv와 달리 여기선 channel의 수를 줄이는 역할을 한다.<br>
-1x1 conv layer를 통해 dimension 연산을 줄이고, memory size를 개선하는 효과를 얻을 수 있다.<br>
-memory size 개선을 통해 더 깊은 network를 구성할 수 있다는 말과 같다.<br>
+1x1 conv layer를 통해 dimension을 줄여 연산을 줄이고, memory size를 개선하는 효과를 얻을 수 있다.<br>
+이는 memory size 개선을 통해 더 깊은 network를 구성할 수 있다는 말과 같다.<br>
 max pooling 뒤의 1x1 conv layer는 output의 channel 크기를 맞추기 위해 사용한다.<br>
 <br>
   
@@ -24,8 +24,8 @@ max pooling 뒤의 1x1 conv layer는 output의 channel 크기를 맞추기 위�
 ![Auxiliary classifier](https://user-images.githubusercontent.com/82349452/158413895-23301900-6dee-494b-9248-51946996dd5d.png)<br>
 기울기 소실(Vanishing gradient) 문제를 해소하기 위해 GoogLeNet에서 처음으로 도입된 개념으로,<br>
 gradient가 잘 전달되지 않는 하위 layer의 training을 돕기 위해 사용하는 장치이다.<br>
-classification 문제를 해결하는 neural network에서 마지막에 하나만 놓이는 softmax output을<br>
-일정 stack마다 output으로 두어 gradient를 주입시켜 backpropagation할 수 있도록 만든 것이다.<br>
+classification 문제를 해결하는 neural network에서 원래는 마지막 하나만 놓이는 softmax output을<br>
+일정 stack마다 output으로 두어 gradient를 주입시킴으로써 backpropagation할 수 있도록 만든 것이다.<br>
 test 단계에서는 이를 제거하여 가장 마지막 softmax만 output으로 받는다.<br>
 <br>
 <br>
