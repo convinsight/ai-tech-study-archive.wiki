@@ -1,19 +1,56 @@
-## VGGNet
+# VGGNet
 
-> Deeper architecture
+## Deeper architecture
 - 16, 19 layers
+<details>
+<summary>📎 deeper architecture 가능한 이유 </summary>
+<div markdown="1">       
 
-> Simpler architecture  
+- 모든 필터 커널의 사이즈를 **3 x 3**으로 설정했기 때문에 네트워크의 깊이를 깊게 만들 수 있었다. 
+    - ∵ 필터커널의 사이즈가 크면 그만큼 **이미지의 사이즈가 금방 축소**되기 때문에 네트워크의 깊이를 충분히 깊게 만들기 불가능하기 때문이다.
+- 참고 : [[CNN 알고리즘들] VGGNet의 구조 (VGG16) by bskyvision](https://bskyvision.com/504)
+
+</div>
+</details>
+
+## Simpler architecture  
 - LRN X
 - 3x3 Convolution + 2x2 max pooling (11x11 Convolution X)
+<details>
+<summary>📎 3x3 convolution ? </summary>
+<div markdown="1">       
 
-> Better performance
+<img src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/f62eca42-b15b-48c2-a3a3-dcd1583b5856/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T125913Z&X-Amz-Expires=86400&X-Amz-Signature=366c2c0d464a9e408cf56024d86fdc2c1e22a56e2a0ad8f44ab1397e53c68fef&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject" width ="30%">   
+
+
+- Receptive field의 parameter 개수 → 3x3x128x128+3x3x128x128 = 294,912  
+
+<img src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/8f60faf9-b4a3-4d9b-9a99-228ffaf72237/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T130011Z&X-Amz-Expires=86400&X-Amz-Signature=167fb717bb59b4a3c3bb02a4fbacde0ed24028773e5eb911679f9f286d2aebb6&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject" width="20%">  
+
+- Receptive field의 parameter 개수 → 5x5x128x128 = 409,600
+
+⇒ **receptive field의 차원**은 같은데, **parameter 개수**는 3x3 convolution을 적용할 때가(위쪽 그림) 더 적음 
+
+→ receptive field의 차원에서 **3x3을 여러 번 쓰는 것**이 효율적      
+
+<img src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/813b3b57-d343-43f0-b0fa-fd0d7c0f6c61/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T130137Z&X-Amz-Expires=86400&X-Amz-Signature=6e31ea0fb8e287d4c48be35fd969694ed48f18a1233bed48695bc421ee6ea79f&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject" width="40%">
+
+- 3 x 3 필터로 두 차례 컨볼루션을 하는 것과 5 x 5 필터로 한 번 컨볼루션을 하는 것이 결과적으로 동일한 사이즈의 특성맵을 산출한다(위 그림 참고). 3 x 3 필터로 세 차례 컨볼루션 하는 것은 7 x 7 필터로 한 번 컨볼루션 하는 것과 대응된다.
+    - (I-7+1)X(I-7+1) = (((I-3+1)-3+1)-3+1)X(((I-3+1)-3+1)-3+1) (단, I는 input size)
+- 그러면 3 x 3 필터로 세 차례 컨볼루션을 하는 것이 7 x 7 필터로 한 번 컨볼루션하는 것보다 나은 점은 무엇일까? 일단 가중치 또는 **파라미터의 갯수의 차이**다.
+- 3 x 3 필터가 3개면 총 27개의 가중치를 갖는다. 반면 7 x 7 필터는 49개의 가중치를 갖는다. CNN에서 가중치는 모두 훈련이 필요한 것들이므로, **가중치가 적다는 것은 그만큼 훈련시켜야할 것의 갯수가 작아진다는 의미이다. 따라서 학습의 속도가 빨라진다. 동시에 층의 갯수가 늘어나면서 feature에 비선형성을 더 증가시키기 때문에 특성이 점점 더 유용해진다.**
+- 참고 : [[CNN 알고리즘들] VGGNet의 구조 (VGG16) by bskyvision](https://bskyvision.com/504)
+
+</div>
+</details>
+
+## Better performance
 - AlexNet 보다 성능이 좋음 (2nd in ILSVRC14)
 
-> Better generalization
+## Better generalization
 - fc layer를 떼어내고, feature extraction만 사용할 수 있음 → backbone network로 사용하기에 적합 
 
-### Overall Architecture
+## Overall Architecture
 
 <p align="center">
   <img src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/b15c81c5-486f-4d19-af87-6d2aa6abd4d8/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T035753Z&X-Amz-Expires=86400&X-Amz-Signature=ecf5b78e287225c83d445dbf39ee1bb19877c99847014bb18160895cde662895&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject" width="20%"/>
