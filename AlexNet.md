@@ -1,6 +1,6 @@
 ILSVRC-2012에서 Top 5 error 15.4%로 1위를 차지한 모델
 
-Model Keypoint
+## Model Keypoint
 * ReLU
 * Dropout
 * Multiple GPU
