@@ -1,5 +1,15 @@
 ## Beyond ResNets _ DenseNet
 
+<p align="center">
+<img src="https://github.com/convinsight/ai-tech-study-archive/blob/main/jeongsu/assets/CV_01_ImageClassification02_12.png" width="60%"/>
+</p>
+     
+[I. DenseNet Summary](#densenet-summary)    
+[II. DenseNet](#densenet)        
+[III. DenseNet 장점/단점](#densenet-pros)   
+[IV. DenseNet 실험](#densenet-experiments)  
+     
+---           
 > Resdual 블록: skip connection을 통해서 전달된 x(identity) mapping을 더함 & 직전 블록의 정보 받음    
 Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이전 블록의 정보도 넘겨받음    
 > 
@@ -7,31 +17,47 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
 - summation(+) 연산: 두 신호를 합침     
 - concatenation 연산: (channel은 늘어나지만) 신호가 보존되어있음. 따라서 하위 정보 이용시 용이    
 
-### DenseNet
+### DenseNet Summary
 
 - 최대한의 정보 흐름을 보장하기 위해서, **모든 layer**를 각각 **직접 연결**
-- **L(L+1)/2**번의 **direct connections**이 이루어진다. (Figure 1)
+- **L(L+1)/2**번의 **direct connections**이 이루어짐   
 
 <img width="50%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/7daf9750-96a8-42cd-a124-95ecaeb3359f/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234041Z&X-Amz-Expires=86400&X-Amz-Signature=9f7636bfd70bb5bb04af1bd77fbcee6ff054d26d893bf8e9f3100f5004fd6aab&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
 
-> ***information preservation***
-> 
+<details>
+<summary>✔️ information preservation</summary>
+<div markdown="1">       
+
 - ***ResNet***은 identity transformation을 더해서(summation) **later layer로부터 early layer로의 gradient flow가 직접 연결된다는 장점**이 있지만, **identity transformation과 출력 H(x−1)이 summation됨에 따라 information flow를 방해**할 수 있다.  
 
     - gradient가 흐르게 된다는 점은 도움이 되지만, forward pass에서 보존되어야 하는 정보들이 **summation을 통해 변경되어 보존되지 못할 수 있다**는 의미이다. (DenseNet은 concatenation을 통해 그대로 보존)  
     
 - ***DenseNet***은 feature map을 그대로 보존하면서, feature map의 일부를 layer에 **concatenation** → 네트워크에 **더해질 information**과 **보존되어야 할 information**을 분리해서 처리 → information 보존
 
-> ***improved flow of information and gradient***
-> 
+</div>
+</details>
+
+<details>
+<summary>✔️ improved flow of information and gradient</summary>
+<div markdown="1">       
+
 - **모든 layer가 이전의 다른 layer들과 직접적으로 연결**되어 있기 때문에, loss function이나 input signal의 gradient에 직접적으로 접근 가능 + **gradient vanishing이 없어짐 →** 네트워크를 깊은 **구조로 만드는 것이 가능**
 
-> ***regularizing effect***
-> 
+</div>
+</details>
+
+<details>
+<summary>✔️ regularizing effect</summary>
+<div markdown="1">       
+
 - 많은 connection으로 **depth가 짧아지는 효과** → **regularization 효과 (overfitting 방지)**
 - 상대적으로 작은 train set을 이용하여도 **overfitting** 문제에서 자유로움
 
-# DenseNets
+</div>
+</details>
+
+
+## DenseNet
 
 <img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/86c94a1e-cafd-4254-a9bd-5f13c0dac315/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234113Z&X-Amz-Expires=86400&X-Amz-Signature=ce58e0f4ec02f5b520441368f21f966539a20f636c6334fe213f45a45d4a73c3&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
 
@@ -49,23 +75,6 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
 - **DenseNet**은 summation으로 layer 사이를 연결하는 대신에, concatenation으로 layer 사이를 직접 연결 → **L(L+1)/2**번의 **connections** ⇒ **dense connectivity**라서 DenseNet(Dense Convolutional Network)으로 명명
 
 <img width="30%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/0ad0a3f2-22e5-4dd5-91ba-a1f9e48e4bf9/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234245Z&X-Amz-Expires=86400&X-Amz-Signature=200133f3d750949a0b699837a03bb500d5396434d42458e5fad79d6ad2aa6058&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">  
-
-> ***Composite function***  
->   
-- H(x)는 합성함수로, 아래의 3개 연산이 결합된 구조
-    - batch normalization (BN)
-    - rectified linear unit (ReLU)
-    - 3 x 3 convolution (Conv)
-<details>
-<summary>📎Batch Normalization  </summary>
-<div markdown="1">      
-
-- `Batch` 단위로 학습을 하게 되면 발생하는 문제점 →  **Batch 단위간에 데이터 분포가 달라지는 현상**
-- 이 문제를 개선하기 위해 **Batch Normalization** 개념이 적용
-- **batch normalization →** 학습 과정에서 각 배치 단위 별로 데이터가 다양한 분포를 가지더라도 **각 배치별로 평균과 분산을 이용해 정규화**하는 것
-
-</div>
-</details>
 
 
 > ***Pooling layers***
@@ -88,21 +97,33 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
         
     - ex. dense block1에서 100x100 size의 feature map을 가지고 있었다면 dense block2에서는 50x50 size의 feature map  
     
-- 위 그림에서 **가장 처음에 사용되는 convolution 연산 →** input 이미지의 사이즈를 dense block에 맞게 조절하기 위한 용도로 사용됨 → 이미지의 사이즈에 따라서 사용해도 되고 사용하지 않아도 됨
-<details>
-<summary>📎pooling layer  </summary>
-<div markdown="1">       
-
-- **Pooling의 필요성 ?**
-- CNN에는 많은 convolution layer를 쌓기 때문에 필터의 수가 많음 → 필터가 많다 = 그만큼 feature map들이 쌓이게 된다 ⇒ CNN의 차원이 매우 크다
-- 높은 차원을 다루려면 그 차원을 다룰 수 있는 많은 수의 parameter가 필요 → but, parameter가 너무 많아지면 학습 시 overfitting이 발생 →  필터에 사용된 **parameter 수를 줄여서 차원을 감소시킬 방법**이 필요 ⇒ `pooling` layer로 해결
-
-
-</div>
-</details>
-
-> ***Growth rate***
+- 위 그림에서 **가장 처음에 사용되는 convolution 연산 →** input 이미지의 사이즈를 dense block에 맞게 조절하기 위한 용도로 사용됨 → 이미지의 사이즈에 따라서 사용해도 되고 사용하지 않아도 됨   
+   
+> ***Bottleneck layers***
 > 
+<img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/ad59f066-f5eb-466a-9108-8bbe25d09598/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234336Z&X-Amz-Expires=86400&X-Amz-Signature=8c05bd8f0062ae10e0daeb0446ba98ee049bec954ac6e5f389ba021267108ca8&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
+
+- output**의 feature map 수(= channel 개수)를 조절하는 *bottleneck layer*를 사용**
+- 본 논문에서 H()에 **bottleneck layer**를 사용한 모델을 **DenseNet-B**로 표기
+    - Batch Norm → ReLU → Conv (1×1) → Batch Norm → ReLU → Conv (3×3)
+    - 본 논문에서, 각 1×1 Conv는 4k개의 feature map을 출력 (단, 4 * growth rate의 **4배** 라는 수치는 hyper-parameter이고 이에 대한 자세한 설명은 하고 있지 않음)
+- 1x1 convolution → channel 개수 줄임 ⇒ 학습에 사용되는 3x3 convolution의 parameter 개수 줄임
+
+<img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/bc0a0218-ca05-49ee-b1ba-8888d97f2db1/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234351Z&X-Amz-Expires=86400&X-Amz-Signature=b43d69b4f0b5ef9d4a806ca60bdb0b5940efa0fa6af00ff33d8e1233cdd837b4&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
+
+- **ResNet**은 `Bottleneck` 구조를 만들기 위해서
+    - **1x1 convolution**으로 **dimension reduction**을 한 다음 + 다시 **1x1 convolution**을 이용하여 **expansion**
+- **DenseNet**은 `Bottleneck` 구조를 만들기 위해서
+    - **1x1 convolution**으로 **dimension reduction +** but, expansion은 하지 않음
+    - 대신에 feature들의 `concatenation`을 이용하여 expansion 연산과 같은 효과를 만듦
+        - (생각) feature들의 concatenation으로 채널 개수 expansion → ex. 6 + 4 + ... + 4
+
+- (공통점) 3x3 convolution 전에 1x1 convolution을 거쳐서 **input feature map의 channel 개수를 줄임**
+- (차이점) 다시 input feature map의 channel 개수 만큼 생성(ResNet)하는 대신 **growth rate 만큼의 feature map을 생성(DenseNet) ⇒** 이를 통해 **computational cost를 줄일 수 있음**
+
+<details>
+<summary>✔️ Growth rate</summary>
+<div markdown="1">       
 
 <img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/0e8d61f4-e416-4808-b230-92586fde1024/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234315Z&X-Amz-Expires=86400&X-Amz-Signature=44bc4eb509aa27ba414cf5b4b0b8123282df22211089f5e61757c5e0313f6fea&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
 
@@ -126,70 +147,40 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
     - Dense block내에서 각 layer들은 **모든 preceding feature map에 접근 가능** (= 네트워크의 “collective knowledge”에 접근)    
         ⇒ (생각) **preceding feature map = 네트워크의 global state**
     - **growth rate k** → 각 layer가 **global state**에 얼마나 많은 새로운 정보를 contribute할 것인지를 조절
-    - ⇒ **모든 layer가 접근할 수 있는 global state로 인해 DenseNet은** 기존의 네트워크들과 같이 **layer의 feature map을 복사해서 다른 layer로 넘겨주는 등의 작업을 할 필요가 없음 (= feature reuse)**
-
-> ***Bottleneck layers***
-> 
-<img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/ad59f066-f5eb-466a-9108-8bbe25d09598/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234336Z&X-Amz-Expires=86400&X-Amz-Signature=8c05bd8f0062ae10e0daeb0446ba98ee049bec954ac6e5f389ba021267108ca8&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
-
-- output**의 feature map 수(= channel 개수)를 조절하는 *bottleneck layer*를 사용**
-- 본 논문에서 H()에 **bottleneck layer**를 사용한 모델을 **DenseNet-B**로 표기
-    - Batch Norm → ReLU → Conv (1×1) → Batch Norm → ReLU → Conv (3×3)
-    - 본 논문에서, 각 1×1 Conv는 4k개의 feature map을 출력 (단, 4 * growth rate의 **4배** 라는 수치는 hyper-parameter이고 이에 대한 자세한 설명은 하고 있지 않음)
-- 1x1 convolution → channel 개수 줄임 ⇒ 학습에 사용되는 3x3 convolution의 parameter 개수 줄임
-
-<img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/bc0a0218-ca05-49ee-b1ba-8888d97f2db1/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234351Z&X-Amz-Expires=86400&X-Amz-Signature=b43d69b4f0b5ef9d4a806ca60bdb0b5940efa0fa6af00ff33d8e1233cdd837b4&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
-
-- **ResNet**은 `Bottleneck` 구조를 만들기 위해서
-    - **1x1 convolution**으로 **dimension reduction**을 한 다음 + 다시 **1x1 convolution**을 이용하여 **expansion**
-- **DenseNet**은 `Bottleneck` 구조를 만들기 위해서
-    - **1x1 convolution**으로 **dimension reduction +** but, expansion은 하지 않음
-    - 대신에 feature들의 `concatenation`을 이용하여 expansion 연산과 같은 효과를 만듦
-        - (생각) feature들의 concatenation으로 채널 개수 expansion → ex. 6 + 4 + ... + 4
-
-- (공통점) 3x3 convolution 전에 1x1 convolution을 거쳐서 **input feature map의 channel 개수를 줄임**
-- (차이점) 다시 input feature map의 channel 개수 만큼 생성(ResNet)하는 대신 **growth rate 만큼의 feature map을 생성(DenseNet) ⇒** 이를 통해 **computational cost를 줄일 수 있음**
-<details>
-<summary>📎bottleneck layer  </summary>
-<div markdown="1">    
-
-- Channel 개수가 많아지는 경우, 연산에 걸리는 속도도 그만큼 증가할 수 밖에 없는데, 이때 **Channel 의 차원을 축소**하는 개념이 Bottleneck layer
-- Convolution Parameters = Kernel Size x Kernel Size x Input Channel x Output Channel
-- 이때, **1x1 Convolution** 을 **input 값에 Convolution** 해주면 **해당 input 의 Channel** 은 **1x1 Convolution 의 Filter 수만큼 축소**
-
-<img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/f0dc034c-7297-46e3-abbd-b95511819ef5/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234416Z&X-Amz-Expires=86400&X-Amz-Signature=81ffc152a64eea99d3c7c2cb6d34ebe3449ca09f793cb84101539fd712af13ad&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
-
-- 위의 그림에서와 같이 **1x1 Convolution 의 Filter 수** 만큼 **feature 의 Channel 수**가 감소
-- 이렇게 줄어든 feature 를 통해 3X3, 5X5 등의 Convolution 을 위해 연산에 사용되는 **parameter를 줄여 연산의 효율성을 높임**
+    - ⇒ **모든 layer가 접근할 수 있는 global state로 인해 DenseNet은** 기존의 네트워크들과 같이 **layer의 feature map을 복사해서 다른 layer로 넘겨주는 등의 작업을 할 필요가 없음 (= feature reuse)**  
 
 </div>
 </details>
 
+<details>
+<summary>✔️ Compression</summary>
+<div markdown="1">   
 
-> ***Compression***
-> 
 - **Compression**은 pooling layer(Transition layer)의 **1x1 Convolution layer** 에서 **channel 개수(=  feature map의 개수)를 줄여주는 비율** (hyperparameter θ)
     - 본 논문에서는 **θ=0.5**로 설정 → transition layer를 통과하면 feature map의 개수(channel)이 **절반**으로 줄어들고, 2x2 average pooling layer를 통해 **feature map의 가로 세로 크기** 또한 **절반**으로 줄어듦
     - **θ=1**로 설정 시 → feature map의 개수를 그대로 사용
-  
-  
-### DenseNet 장점
 
-> **기울기 소실 문제(gradient vanishing)** 완화
+</div>
+</details>  
+  
+  
+### DenseNet pros
+
+> **1. 기울기 소실 문제(gradient vanishing)** 완화
 > 
 
 <img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/63cae17e-9213-4893-9242-bb09f6bb6b27/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T233852Z&X-Amz-Expires=86400&X-Amz-Signature=60689e023cc5fbcae5fa9d1bd3cee65f777241338ae653ad11b3ebe6f2bc7f12&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
 
 - 위 그림과 같이 DenseNet 또한 ResNet 처럼 **gradient를 다양한 경로를 통해서 받을 수 있기 때문**에 학습하는 데 도움이 됩니다.
 
-> **feature propagation 강화**
+> **2. feature propagation 강화**
 > 
 
 <img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/0621d563-da5a-4f2b-8073-301ba92080e9/10.gif?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T233917Z&X-Amz-Expires=86400&X-Amz-Signature=b2db2dda9091c0e73308d5eaa1e8968936f9207111de7f973a446c51bff48093&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%2210.gif%22&x-id=GetObject">
 
 - 위 그림을 보면 **앞단에서 만들어진 feature를 그대로 뒤로 전달**을 해서 **concatenation** 하는 방법을 사용을 합니다. 따라서 **feature를 계속해서 끝단 까지 전달**하는 데 장점이 있습니다.
 
-> **feature reuse**  → DenseNet 항목에서 설명
+> **3. feature reuse**   
 > 
 
 <details>
@@ -238,11 +229,11 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
 </div>
 </details>
   
-> **parameter 개수 줄임** → DenseNet 항목에서 설명
+> **4. parameter 개수 줄임**   
 >  
 
-### DenseNet 단점  
-> **channel이 늘어남으로써 메모리와 computational complexity 증가** 
+### DenseNet cons  
+> **1. channel이 늘어남으로써 메모리와 computational complexity 증가** 
 >  
 
 ### DenseNet Experiments  
