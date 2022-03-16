@@ -245,6 +245,7 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
 > **channel이 늘어남으로써 메모리와 computational complexity 증가** 
 >  
 
+### DenseNet Experiments  
 <details>
 <summary>📎 Experiments </summary>
 <div markdown="1">       
