@@ -7,13 +7,31 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
 - summation(+) 연산: 두 신호를 합침     
 - concatenation 연산: (channel은 늘어나지만) 신호가 보존되어있음. 따라서 하위 정보 이용시 용이    
   
-`장점`   
-- Alleviate vanishing gradient problem  
-- Strengthen feature propagation  
-- Encourage the reuse of features   
+### DenseNet 장점
 
-`단점`  
- - channel 이 늘어나서 메모리와 computational complexity 가 증가  
+> **기울기 소실 문제(gradient vanishing)** 완화
+> 
+
+<img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/63cae17e-9213-4893-9242-bb09f6bb6b27/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T233852Z&X-Amz-Expires=86400&X-Amz-Signature=60689e023cc5fbcae5fa9d1bd3cee65f777241338ae653ad11b3ebe6f2bc7f12&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
+
+- 위 그림과 같이 DenseNet 또한 ResNet 처럼 **gradient를 다양한 경로를 통해서 받을 수 있기 때문**에 학습하는 데 도움이 됩니다.
+
+> **feature propagation 강화**
+> 
+
+<img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/0621d563-da5a-4f2b-8073-301ba92080e9/10.gif?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T233917Z&X-Amz-Expires=86400&X-Amz-Signature=b2db2dda9091c0e73308d5eaa1e8968936f9207111de7f973a446c51bff48093&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%2210.gif%22&x-id=GetObject">
+
+- 위 그림을 보면 **앞단에서 만들어진 feature를 그대로 뒤로 전달**을 해서 **concatenation** 하는 방법을 사용을 합니다. 따라서 **feature를 계속해서 끝단 까지 전달**하는 데 장점이 있습니다.
+
+> **feature reuse**  → DenseNet 항목에서 설명
+> 
+
+> **parameter 개수 줄임** → DenseNet 항목에서 설명
+>  
+
+### 단점  
+> **channel이 늘어남으로써 메모리와 computational complexity 증가** 
+>  
 
 <details>
 <summary>📎 Experiments </summary>
@@ -55,14 +73,8 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
     - 90 epochs
     - learning rate : 0.1 → 30 epochs, 60 epochs마다 0.1배
     
-<details>
-<summary>📎momentum  </summary>
-<div markdown="1">       
+❔momentum : parameter를 update할 떄, 현재 gradient에 과거에 누적했던 gradient를 어느정도 보정해서 과거의 방향을 반영하는 것
 
-- parameter를 update할 떄, 현재 gradient에 과거에 누적했던 gradient를 어느정도 보정해서 과거의 방향을 반영하는 것
-
-</div>
-</details>
 
 
 ### Classification Results on CIFAR and SVHN
