@@ -23,9 +23,55 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
 
 - 위 그림을 보면 **앞단에서 만들어진 feature를 그대로 뒤로 전달**을 해서 **concatenation** 하는 방법을 사용을 합니다. 따라서 **feature를 계속해서 끝단 까지 전달**하는 데 장점이 있습니다.
 
-> **feature reuse**  → DenseNet 항목에서 설명
+> **feature reuse**  
 > 
 
+<details>
+<summary>📎 Feature reuse</summary>
+<div markdown="1">       
+
+> ***Feature reuse***
+> 
+
+<img width="50%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/84f51b46-187c-475e-966c-f16957d1a0ca/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234649Z&X-Amz-Expires=86400&X-Amz-Signature=11fb101ebef6876d15527dea5d23bf0455b4965780ff93c2d2a0c6d67a00036e&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
+
+- **학습된 DenseNet의 각 layer가 실제로 preceding layer들의 feature map을 활용하는지를 실험**
+    - 학습한 네트워크의 각 dense block에서, ℓ번째 convolution layer에서 s번째 layer로의 할당된 average absolute weight를 계산 (absolute는 음의 값을 갖는 weight를 고려한 것으로 보임)
+- 위 그림은 dense block 내부에서 convolution layer들의 weight의 평균이 어떻게 분포되어있는지 보여줌
+- **Pixel (s,ℓ)의 색깔**은 dense block 내의 conv layer s와 ℓ을 연결하는 **weight의 average L1 norm**으로 인코딩 한 것 ⇒ 각 dense block의 **weight들이 가지는 그 크기 값을 0 ~ 1 사이 범위로 normalization** 한 결과
+    - 빨간색인 1에 가까울 수록 큰 값 ↔ 파란색인 0에 가까울수록 작은 값
+- 실험 결과
+    - 각 layer들이 동일한 block 내에 있는 preceding layer들에 weight를 분산 시킴 (∵ 각 열에서 weight가 골고루 spread되어 있음
+        - ⇒ Dense block 내에서, **실제로 later layer는 early layer의 feature map을 사용하고 있음**
+    - Transition layer도 preceding layer들에 weight를 분산 시킴 (∵ 가장 오른쪽 열에서 weight가 골고루 spread 되어 있음)
+        - ⇒ Dense block 내에서, **1번째 layer에서 가장 마지막 layer까지 information flow가 형성되어 있음**
+    - 2, 3번째 dense block은 transition layer의 output에 매우 적은 weight를 일관되게 할당 (∵ 2, 3번째 dense block의 첫번째 행에서 weight가 거의 0에 가까움)
+        - ⇒ **2, 3번째 dense block의 transition layer output**은 redundant features가 많아서 매우 적은 weight를 할당(**중복된 정보들이 많아 모두 사용하지 않아도 된다는 의미**)
+        - ⇒ **DenseNet-BC에서 compression θ로 이러한 redundant feature들을 compress하는 현상과 일치**
+        - (생각) **Compression**은 pooling layer(Transition layer)의 **1x1 Convolution layer** 에서 **channel 개수(=  feature map의 개수)를 줄여주는 비율** (hyperparameter θ)이므로, 중복된 정보들이 transition layer에서 제거된다는 의미 →  channel 개수 감소
+    - 마지막 classification layer는 전체 dense block의 weight를 사용하긴 하지만, early layer보다 later layer의 feature map을 더 많이 사용함 (∵ 3번째 dense block의 가장 마지막 열에서 weight가 아래쪽으로 치우쳐 있음)
+        - ⇒ **High-level feature가 later layer에 더 많이 존재함**
+
+    - 참고 : [DenseNet (Densely connected convolution networks) - gaussian37](https://gaussian37.github.io/dl-concept-densenet/)
+    
+    ![https://gaussian37.github.io/assets/img/dl/concept/densenet/24.png](https://gaussian37.github.io/assets/img/dl/concept/densenet/24.png)
+    
+    - 위 그림은 **각 source → target으로 propagation된 weight의 값 분포**를 나타냄
+    - 세로축 `Source layer` → layer가 propagation 할 때, 그 Source에 해당하는 layer가 몇번째 layer인 지 나타냄
+    - 가로축 `Target layer` → Source에서 부터 전파된 layer의 목적지가 어디인지 나타냄
+    - ex. dense block 1의 세로축(5), 가로축 (8)에 교차하는 작은 사각형이 의미하는 것은 dense block 1에서 5번째 layer에서 시작하여 8번째 layer로 propagation 된 `weight`
+    
+    ![https://gaussian37.github.io/assets/img/dl/concept/densenet/22.png](https://gaussian37.github.io/assets/img/dl/concept/densenet/22.png)
+    
+    - ex. 각 dense block의 **Source가 1인 부분**들을 살펴 보면 각 Block의 **첫 layer**에서 펼쳐진 propagation에 해당 (위 그림에서 빨간색 동그라미에 해당하는 부분)
+    
+    ![https://gaussian37.github.io/assets/img/dl/concept/densenet/23.png](https://gaussian37.github.io/assets/img/dl/concept/densenet/23.png)
+    
+    - ex. 각 dense block의 **Target이 12인 부분**들을 살펴 보면 **다양한 Source에서 weight들이 모이게** 된 것을 볼 수 있음 (위 그림에서 빨간색 동그라미에 해당하는 부분)
+
+</div>
+</details>
+  
 > **parameter 개수 줄임** → DenseNet 항목에서 설명
 >  
 
