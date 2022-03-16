@@ -102,7 +102,7 @@
     - Every residual block has two 3x3 conv layers
 
       - residual block 내부의 layer 는 모두 3x3 conv 사용
-      - 상대적으로 연산이 빠른 이유
+      - parameter 수가 급격하게 증가하지 않으며, 상대적으로 연산이 빠른 이유가 된다
 
     - Batch norm after every conv layer
 
@@ -120,3 +120,31 @@
     - Only a single FC layer for output classes
     - avg pool 을 적용한 후, 하나의 FC layer 로 구성
 
+### stride 2로 spatially down sampling 하는 이유
+- downsampling : 이미지의 크기를 줄이는 과정
+  - 참고 : [08. Downsampling (tistory.com)](https://preventionyun.tistory.com/32)
+
+- Convolutional Neural Network에서 feature의 resolution을 줄일 때,  
+stride=2 또는  max/average pooling을 이용하여 resolution을 1/2로 줄이는 방법을 많이 사용합니다.
+
+- convolution layer를 이용하여 stride = 2로 줄이면 학습 가능한 파라미터가 추가되므로 학습 가능한 방식으로 resolution을 줄이게 되나  
+그만큼 파라미터의 증가 및 연산량이 증가하게 됩니다.
+
+  - feature를 뽑기 위한 Convolution Layer와 Downsampling을 위한 stride를 동시에 적용할 수 있습니다.   
+이 경우 같은 3 x 3 크기의 필터를 사용하더라도 stride가 적용되기 때문에 더 넓은 receptive field를 볼 수 있습니다.
+- 반면 pooling을 이용하여 resolution을 줄이게 되면 학습과 무관해지며 학습할 파라미터 없이 정해진 방식 (max, average)으로 resolution을 줄이게 되어 연산 및 학습량은 줄어들지만 convolution with stride 방식보다 성능이 좋지 못하다고 알려져 있습니다.
+  - layer를 줄여서 gradient 전파에 초점을 두려고 할 때 pooling을 사용하는게 도움이 될 수 있습니다.
+- 참고 : [Stride와 Pooling의 비교 - gaussian37](https://gaussian37.github.io/dl-concept-stride_vs_pooling/)
+
+### 📎He initializaiton
+- He 초기화(He Initialization)는 ReLU를 활성화 함수로 사용할 때 추천되는 초기화 방법입니다.
+- 참고 : [가중치 초기화 (Weight Initialization) · Data Science (yngie-c.github.io)](https://yngie-c.github.io/deep%20learning/2020/03/17/parameter_init/)
+
+### 📎Batch normalization 하는 이유
+- 배치 정규화는 초기 가중치 설정 문제와 비슷하게 가중치 소멸 문제(Gradient Vanishing) 또는 가중치 폭발 문제(Gradient Exploding)를 해결하기 위한 접근 방법 중 하나이다.
+- Batch normaliztion 하는 이유
+  - 학습 속도가 개선된다 (학습률을 높게 설정할 수 있기 때문)
+  - 가중치 초깃값 선택의 의존성이 적어진다 (학습을 할 때마다 출력값을 정규화하기 때문)
+  - 과적합(overfitting) 위험을 줄일 수 있다 (드롭아웃 같은 기법 대체 가능)
+  - Gradient Vanishing 문제 해결
+- 참고 : [문과생도 이해하는 딥러닝 (10) - 배치 정규화 (tistory.com)](https://sacko.tistory.com/44)
