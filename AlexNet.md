@@ -7,7 +7,7 @@ ILSVRC-2012에서 Top 5 error 15.4%로 1위를 차지한 모델
 * Local Response Normalization
 * Data Arguments (본 글에서는 생략)
 
-## 모델 구조
+## Model Architecture
 2 way Parallel Model을 사용
 * 5 CNN Layers (CNN with Max pooling & local response normalization)
 * 2 Fully Connected Layers
