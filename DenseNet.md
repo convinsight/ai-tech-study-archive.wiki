@@ -6,6 +6,31 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
 `resdual 블록에서의 + vs. Dense 블록에서의 concatenation`          
 - summation(+) 연산: 두 신호를 합침     
 - concatenation 연산: (channel은 늘어나지만) 신호가 보존되어있음. 따라서 하위 정보 이용시 용이    
+
+### DenseNet
+
+- 최대한의 정보 흐름을 보장하기 위해서, **모든 layer**를 각각 **직접 연결**
+- **L(L+1)/2**번의 **direct connections**이 이루어진다. (Figure 1)
+
+<img width="50%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/7daf9750-96a8-42cd-a124-95ecaeb3359f/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234041Z&X-Amz-Expires=86400&X-Amz-Signature=9f7636bfd70bb5bb04af1bd77fbcee6ff054d26d893bf8e9f3100f5004fd6aab&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
+
+> ***information preservation***
+> 
+- ***ResNet***은 identity transformation을 더해서(summation) **later layer로부터 early layer로의 gradient flow가 직접 연결된다는 장점**이 있지만, **identity transformation과 출력 H(x−1)이 summation됨에 따라 information flow를 방해**할 수 있다.  
+
+    - gradient가 흐르게 된다는 점은 도움이 되지만, forward pass에서 보존되어야 하는 정보들이 **summation을 통해 변경되어 보존되지 못할 수 있다**는 의미이다. (DenseNet은 concatenation을 통해 그대로 보존)  
+    
+- ***DenseNet***은 feature map을 그대로 보존하면서, feature map의 일부를 layer에 **concatenation** → 네트워크에 **더해질 information**과 **보존되어야 할 information**을 분리해서 처리 → information 보존
+
+> ***improved flow of information and gradient***
+> 
+- **모든 layer가 이전의 다른 layer들과 직접적으로 연결**되어 있기 때문에, loss function이나 input signal의 gradient에 직접적으로 접근 가능 + **gradient vanishing이 없어짐 →** 네트워크를 깊은 **구조로 만드는 것이 가능**
+
+> ***regularizing effect***
+> 
+- 많은 connection으로 **depth가 짧아지는 효과** → **regularization 효과 (overfitting 방지)**
+- 상대적으로 작은 train set을 이용하여도 **overfitting** 문제에서 자유로움
+
   
 ### DenseNet 장점
 
@@ -23,7 +48,7 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
 
 - 위 그림을 보면 **앞단에서 만들어진 feature를 그대로 뒤로 전달**을 해서 **concatenation** 하는 방법을 사용을 합니다. 따라서 **feature를 계속해서 끝단 까지 전달**하는 데 장점이 있습니다.
 
-> **feature reuse**  
+> **feature reuse**  → DenseNet 항목에서 설명
 > 
 
 <details>
