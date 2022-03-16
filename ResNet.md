@@ -1,6 +1,7 @@
-## ResNet
+# ResNet
+  
 
-- ResNet
+## ResNet
 
   - ResNet 은 최초로 100 개 이상의 Layer 를 쌓으며,  
     더 깊은 Layer 로 더 좋은 성능을 이끌어낸 모델
@@ -9,10 +10,12 @@
 
   - ImageNet Classification 뿐아니라, localization, Detection, Segmentation 도 1등 차지
 
+  
+  
+  
 
-
-
-- Revolutions of depth
+## Key Points
+### Revolutions of depth
   - Building ultra-deeper than any other networks
   - What makes it hard to build a very deep architecture
     - **Degradation problem**
@@ -20,7 +23,7 @@
 
 
 
-- Degradation problem
+### Degradation problem
   - As the network depth increases, accuracy gets saturated -> degrade rapidly
   - 모델의 parameter 가 많아지면 Overfitting 에 취약할 것이라고 생각했었지만,  
     더 깊은 층 (56-layer) 의 training, test error 가 모두 더 얕은 층 (20-layer) 의 error 보다 안좋은  
@@ -31,8 +34,10 @@
 ![image-20220316133849697](https://s2.loli.net/2022/03/16/ZJEHjLWpRbcy2GK.png)
 
 
+  
+  
 
-- **Hypothesis**
+## **Hypothesis**
 
   - Plain Layer
 
@@ -51,8 +56,9 @@
     - Residual function : $F(x) = H(x) - x$
 
 
+  
 
-- **Solution : Shortcut connection**
+## **Solution : Shortcut connection**
   - skip connection 이라고도 한다
   - 기존의 gradient 가 vanishing 되더라도, shortcut connection (identity) 에 의한 gradient 가 남아있기에,  
     gradient vanishing 문제를 해소할 수 있게됨
@@ -60,8 +66,9 @@
 ![image-20220316134559604](https://s2.loli.net/2022/03/16/LvnfwCXk3gsYQ9G.png)
 
 
+  
 
-- Analysis of residual connection
+## Analysis of residual connection
   - gradient 가 지나갈 수 있는 2^n^ 개의 input, output path 가 생성된다
     - 다양한 경우의 수를 갖는 경로를 통해서 복잡한 mapping 을 학습할 수 있게 된다는 분석
     - residual block 이 하나 추가될 때마다 경로 수가 2배씩 증가
@@ -71,8 +78,10 @@
 ![image-20220316134944556](https://s2.loli.net/2022/03/16/pDWKN1QjCtbxHc9.png)
 
 
+  
+  
 
-- Overall architecture
+## Overall architecture
 
   ![image-20220316142440075](https://s2.loli.net/2022/03/16/Fy6TRq9WgGQDCwx.png)
 
