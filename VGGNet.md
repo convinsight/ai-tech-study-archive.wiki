@@ -4,13 +4,13 @@
   <img src="https://github.com/convinsight/ai-tech-study-archive/raw/main/hyunhong/CV_01_Image_Classification_1/README.assets/vgg16-1-e1542731207177.png" width="60%" >
 </p>
 
-[1. Deeper architecture](deeper-architecture)   
+[1. Deeper architecture](#deeper-architecture)   
 
-[2. Simpler architecture](simpler-architecture)   
+[2. Simpler architecture](#simpler-architecture)   
 
-[3. Better performance](better-performance)   
+[3. Better performance](#better-performance)   
 
-[4. Overall Architecture](overall-Architecture)   
+[4. Overall Architecture](#overall-Architecture)   
 
 
 ## Deeper architecture
