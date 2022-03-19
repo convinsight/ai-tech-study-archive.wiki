@@ -20,6 +20,7 @@
 ## **Object detection**  
 * [Overview](https://github.com/convinsight/ai-tech-study-archive/wiki/Object-detection-Overview)  
 * [Single-stage detector](https://github.com/convinsight/ai-tech-study-archive/wiki/Single-stage-detector)  
+  * [Yolo](https://github.com/convinsight/ai-tech-study-archive/wiki/Yolo)
   * [SSD](https://github.com/convinsight/ai-tech-study-archive/wiki/SSD)
 * [Two-stage detector](https://github.com/convinsight/ai-tech-study-archive/wiki/Two-stage-detector)  
 
