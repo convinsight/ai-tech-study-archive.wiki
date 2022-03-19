@@ -1,8 +1,8 @@
-**AITech study archive CV wiki**
+# **AITech study archive CV wiki**
 
 * [Home](https://github.com/convinsight/ai-tech-study-archive/wiki)    
 
-**Image Classification**   
+## **Image Classification**   
 * [Overview](https://github.com/convinsight/ai-tech-study-archive/wiki/Image-Classification-Overview)   
 * [AlexNet](https://github.com/convinsight/ai-tech-study-archive/wiki/AlexNet)   
 * [VGGNet](https://github.com/convinsight/ai-tech-study-archive/wiki/VGGNet)   
@@ -11,13 +11,13 @@
 * [DenseNet](https://github.com/convinsight/ai-tech-study-archive/wiki/DenseNet)      
 
    
-**Segmentation**   
+## **Segmentation**   
 * [Overview](https://github.com/convinsight/ai-tech-study-archive/wiki/Segmentation-Overview)   
 * [Semantic segmentation](https://github.com/convinsight/ai-tech-study-archive/wiki/Semantic-segmentation)   
 * [Instance segmentation](https://github.com/convinsight/ai-tech-study-archive/wiki/Instance-segmentation)   
 * [Panoptic segmentation](https://github.com/convinsight/ai-tech-study-archive/wiki/Panoptic-segmentation)
   
-**Object detection**  
+## **Object detection**  
 * [Overview](https://github.com/convinsight/ai-tech-study-archive/wiki/Object-detection-Overview)  
 * [Single-stage detector](https://github.com/convinsight/ai-tech-study-archive/wiki/Single-stage-detector)  
   * [SSD](https://github.com/convinsight/ai-tech-study-archive/wiki/SSD)
