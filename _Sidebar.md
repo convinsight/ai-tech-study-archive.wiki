@@ -24,6 +24,7 @@
   * [SSD](https://github.com/convinsight/ai-tech-study-archive/wiki/SSD)
 * [Two-stage detector](https://github.com/convinsight/ai-tech-study-archive/wiki/Two-stage-detector)  
   * [RCNN](https://github.com/convinsight/ai-tech-study-archive/wiki/RCNN)
+  * [Fast-RCNN](https://github.com/convinsight/ai-tech-study-archive/wiki/Fast-RCNN)
   * [Faster-RCNN](https://github.com/convinsight/ai-tech-study-archive/wiki/Faster-RCNN)
     
 **Human Pose Estimation**    
