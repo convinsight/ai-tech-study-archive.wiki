@@ -1,4 +1,3 @@
---
 'Regions with Convolutional Neuron Networks features'의 약자로<br>
 Region을 CNN의 feature로 활용하여 Object Detection을 수행하는 신경망이라는 의미를 담고 있다.<br>
 <br>
@@ -20,5 +19,20 @@ Region을 CNN의 feature로 활용하여 Object Detection을 수행하는 신경
 단점: 각 region proposal마다 model에 넣어 processing하므로 속도가 굉장히 느림<br>
 　　　selective search 등 region proposal 추출에 hand designed algorithm 사용으로 학습에서의 성능 향상에 제한
 
+#### Reion Proposal
 
+<br>
+
+#### CNN
+
+<br>
+
+#### SVM
+
+
+
+<br>
+
+> #### Reference
+>
 
