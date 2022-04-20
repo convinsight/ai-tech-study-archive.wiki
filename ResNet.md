@@ -1,4 +1,3 @@
-# ResNet
 - ResNet 은 최초로 100 개 이상의 Layer 를 쌓으면서, layer가 깊어져도 성능이 향상되지 않던 한계 (Degradation problem) 를 극복하며 좋은 성능을 이끌어낸 모델
 - 인간의 능력을 뛰어넘으며 ImageNet Classification 뿐아니라, localization, Detection, Segmentation 도 1등 차지
 
