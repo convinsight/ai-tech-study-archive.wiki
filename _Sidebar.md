@@ -1,6 +1,7 @@
 # **AITech study archive CV wiki**
 
 * [Home](https://github.com/convinsight/ai-tech-study-archive/wiki)    
+* [Template](https://github.com/convinsight/ai-tech-study-archive/wiki/Template)    
 
 ## **Image Classification**   
 * [Overview](https://github.com/convinsight/ai-tech-study-archive/wiki/Image-Classification-Overview)   
