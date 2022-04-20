@@ -5,7 +5,7 @@
 * Stacked inception module<br>
 * Classifier output = a single Softmax score
 
-## 1. Architecture
+## Architecture
 ![GoogLeNet Architecture](https://github.com/convinsight/ai-tech-study-archive/blob/main/hyunhong/CV_03_Image_Classification_2/README.assets/architecture.png)<br>
 GoogLeNet은 inception module이 적층된 구조<br>
 <br>
