@@ -1,9 +1,7 @@
-## Overall
-* Stem network 
-  * Vanishing gradient problem
-    * Auxiliary Classifiers
-* Stacked inception module<br>
-* Classifier output = a single Softmax score
+## Key Point
+* Architecture
+  * Inception module
+  * Auxiliary classifier
 
 ## Architecture
 ![GoogLeNet Architecture](https://github.com/convinsight/ai-tech-study-archive/blob/main/hyunhong/CV_03_Image_Classification_2/README.assets/architecture.png)<br>
