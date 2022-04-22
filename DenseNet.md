@@ -22,8 +22,6 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
 - 최대한의 정보 흐름을 보장하기 위해서, **모든 layer**를 각각 **직접 연결**
 - **L(L+1)/2**번의 **direct connections**이 이루어짐   
 
-<img width="50%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/7daf9750-96a8-42cd-a124-95ecaeb3359f/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234041Z&X-Amz-Expires=86400&X-Amz-Signature=9f7636bfd70bb5bb04af1bd77fbcee6ff054d26d893bf8e9f3100f5004fd6aab&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
-
 <details>
 <summary>✔️ information preservation</summary>
 <div markdown="1">       
@@ -59,22 +57,20 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
 
 ## DenseNet
 
-<img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/86c94a1e-cafd-4254-a9bd-5f13c0dac315/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234113Z&X-Amz-Expires=86400&X-Amz-Signature=ce58e0f4ec02f5b520441368f21f966539a20f636c6334fe213f45a45d4a73c3&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
+<img width="70%" src="https://user-images.githubusercontent.com/47911773/164650339-a7acb7e6-2043-4b12-892e-9168904bdc09.png">
 
 > ***Dense Connectivity***
 > 
 
-<img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/fbb06817-40b4-4b1d-b314-7ee826811ed1/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234135Z&X-Amz-Expires=86400&X-Amz-Signature=4fd13633b757b28c21aae51e4bc75d390eb171d893ac86dcc4504da82729e614&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
-
-<img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/fcddf21e-c920-4f37-8300-780efc9abaf6/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234159Z&X-Amz-Expires=86400&X-Amz-Signature=c53d887e5453dce2c69add78f79c12e2164d2f2348d740b5bad1f3d11eda8746&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
+<img width="70%" src="https://user-images.githubusercontent.com/47911773/164648670-5835f30b-4e5c-4906-81cb-d7f3711414e6.png">
+<img width="70%" src="https://user-images.githubusercontent.com/47911773/164648696-1dc6259f-9ee2-4978-8393-41442cb049eb.png">
 
 - **ResNet**은 gradient가 identity function을 통해 직접 earlier layer에서 later layer로 흐를 수 있으나, identity function과 output을 더하는(summation) 과정에서 information flow를 방해할 수 있음 → **L**번의 **connections**
-
-<img width="30%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/2c6d5274-9d9b-4b40-922d-9a9094f167c9/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234227Z&X-Amz-Expires=86400&X-Amz-Signature=4bd52acb9d97ecbf88f5adf403f3a8ed900b5d99d350732d5f26af73180467fe&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
+   
+<img width="50%" src="https://user-images.githubusercontent.com/47911773/164648964-dc67e624-1090-4588-a00c-bf724590ff0a.png">
 
 - **DenseNet**은 summation으로 layer 사이를 연결하는 대신에, concatenation으로 layer 사이를 직접 연결 → **L(L+1)/2**번의 **connections** ⇒ **dense connectivity**라서 DenseNet(Dense Convolutional Network)으로 명명
-
-<img width="30%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/0ad0a3f2-22e5-4dd5-91ba-a1f9e48e4bf9/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234245Z&X-Amz-Expires=86400&X-Amz-Signature=200133f3d750949a0b699837a03bb500d5396434d42458e5fad79d6ad2aa6058&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">  
+<img width="50%" src="https://user-images.githubusercontent.com/47911773/164649020-a05a4260-5068-4a64-926d-e1b2e4a1f0e3.png"> 
 
 
 > ***Pooling layers***
@@ -101,7 +97,7 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
    
 > ***Bottleneck layers***
 > 
-<img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/ad59f066-f5eb-466a-9108-8bbe25d09598/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234336Z&X-Amz-Expires=86400&X-Amz-Signature=8c05bd8f0062ae10e0daeb0446ba98ee049bec954ac6e5f389ba021267108ca8&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
+<img width="70%" src="https://user-images.githubusercontent.com/47911773/164649900-8c3301ef-595b-4ee8-bb29-b86b211edf5c.png">
 
 - output**의 feature map 수(= channel 개수)를 조절하는 *bottleneck layer*를 사용**
 - 본 논문에서 H()에 **bottleneck layer**를 사용한 모델을 **DenseNet-B**로 표기
@@ -109,7 +105,8 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
     - 본 논문에서, 각 1×1 Conv는 4k개의 feature map을 출력 (단, 4 * growth rate의 **4배** 라는 수치는 hyper-parameter이고 이에 대한 자세한 설명은 하고 있지 않음)
 - 1x1 convolution → channel 개수 줄임 ⇒ 학습에 사용되는 3x3 convolution의 parameter 개수 줄임
 
-<img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/bc0a0218-ca05-49ee-b1ba-8888d97f2db1/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234351Z&X-Amz-Expires=86400&X-Amz-Signature=b43d69b4f0b5ef9d4a806ca60bdb0b5940efa0fa6af00ff33d8e1233cdd837b4&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
+<img width="70%" src="https://user-images.githubusercontent.com/47911773/164649993-f67b3224-4d27-4043-939f-2c41ea61eae4.png">
+
 
 - **ResNet**은 `Bottleneck` 구조를 만들기 위해서
     - **1x1 convolution**으로 **dimension reduction**을 한 다음 + 다시 **1x1 convolution**을 이용하여 **expansion**
@@ -125,7 +122,7 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
 <summary>✔️ Growth rate</summary>
 <div markdown="1">       
 
-<img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/0e8d61f4-e416-4808-b230-92586fde1024/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T234315Z&X-Amz-Expires=86400&X-Amz-Signature=44bc4eb509aa27ba414cf5b4b0b8123282df22211089f5e61757c5e0313f6fea&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
+<img width="70%" src="https://user-images.githubusercontent.com/47911773/164650654-c79fda37-cf59-4999-8609-49a4231cdf6f.png">
 
 - input의 채널 개수 k_0와 이전 (l-1)개의 layer → H(x) → output으로, k feature maps (단, k_0 : input layer의 channel 개수)
     - input : k_0+k*(l-1)
@@ -168,15 +165,13 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
 
 > **1. 기울기 소실 문제(gradient vanishing)** 완화
 > 
-
-<img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/63cae17e-9213-4893-9242-bb09f6bb6b27/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T233852Z&X-Amz-Expires=86400&X-Amz-Signature=60689e023cc5fbcae5fa9d1bd3cee65f777241338ae653ad11b3ebe6f2bc7f12&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject">
+<img width="70%" src="https://user-images.githubusercontent.com/47911773/164648076-fa2e59fc-ace6-44a3-a476-321c0348993e.png">
 
 - 위 그림과 같이 DenseNet 또한 ResNet 처럼 **gradient를 다양한 경로를 통해서 받을 수 있기 때문**에 학습하는 데 도움이 됩니다.
 
 > **2. feature propagation 강화**
 > 
-
-<img width="70%" src="https://s3.us-west-2.amazonaws.com/secure.notion-static.com/0621d563-da5a-4f2b-8073-301ba92080e9/10.gif?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220315T233917Z&X-Amz-Expires=86400&X-Amz-Signature=b2db2dda9091c0e73308d5eaa1e8968936f9207111de7f973a446c51bff48093&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%2210.gif%22&x-id=GetObject">
+<img width="70%" src="https://user-images.githubusercontent.com/47911773/164648351-6242c1d6-5297-4039-a5df-11cfe718a67c.gif">
 
 - 위 그림을 보면 **앞단에서 만들어진 feature를 그대로 뒤로 전달**을 해서 **concatenation** 하는 방법을 사용을 합니다. 따라서 **feature를 계속해서 끝단 까지 전달**하는 데 장점이 있습니다.
 
