@@ -1,4 +1,9 @@
-# **Faster R-CNN**
+## Model Keypoint
+* Architecture
+* Region Proposal Network (RPN)
+
+
+## Architecture
 
 ![image-20220417230818752](https://s2.loli.net/2022/04/17/H1lxwVnj8XfOT4S.png)
 
@@ -27,7 +32,7 @@ RPN Network 로 변경하여 모든 과정 자체를 End-to-End 방식으로 학
 - 논문에서 실제 학습을 진행할 때에는,  
 RPN 과 Classifier 을 번갈아가며 alternative 하게 학습을 진행
 
-## **동작 방식**
+### **동작 방식**
 
 1) CNN Network 를 통해 Feature Map 을 생성
 2) RPN Network 를 통해 Feature Map 을 보고 어디에 물체가 있을지 예측
