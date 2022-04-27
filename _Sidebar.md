@@ -9,7 +9,8 @@
 * [VGGNet](https://github.com/convinsight/ai-tech-study-archive/wiki/VGGNet)   
 * [GoogLeNet](https://github.com/convinsight/ai-tech-study-archive/wiki/GoogLeNet)   
 * [ResNet](https://github.com/convinsight/ai-tech-study-archive/wiki/ResNet)      
-* [DenseNet](https://github.com/convinsight/ai-tech-study-archive/wiki/DenseNet)      
+* [DenseNet](https://github.com/convinsight/ai-tech-study-archive/wiki/DenseNet) 
+* [abc](https://github.com/convinsight/ai-tech-study-archive/wiki/ABC)     
 
    
 ## **Segmentation**   
