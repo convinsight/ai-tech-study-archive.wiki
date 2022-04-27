@@ -42,7 +42,7 @@ ILSVRC-2012에서 Top 5 error 15.4%로 1위를 차지한 모델
 <img src="https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FsN4du%2FbtqQUYKdeaw%2FfQkpcPRdkxWxpvmPq5uSj1%2Fimg.png" alt="" width="400px"/>
 </p>
 
-## Local Response Normalization
+## Local Response Normalization ++
 * ReLU에서 양수값을 받으면 그대로 넘겨주기 때문에 너무 큰 값이 전달되어 오히려 학습에 방해가 될 가능성이 존재하는데 이를 방지하기 위해 고안된 기법이다
 * 현재는 더 발전된 형태인 Batch Normalization이 존재하기 때문에 사용되지 않는다
 
