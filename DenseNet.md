@@ -1,23 +1,4 @@
-## Beyond ResNets _ DenseNet
-
-<p align="center">
-<img src="https://github.com/convinsight/ai-tech-study-archive/blob/main/jeongsu/assets/CV_01_ImageClassification02_12.png" width="60%"/>
-</p>
-     
-[I. DenseNet Summary](#densenet-summary)    
-[II. DenseNet](#densenet)        
-[III. DenseNet 장점/단점](#densenet-pros)   
-[IV. DenseNet 실험](#densenet-experiments)  
-     
----           
-> Resdual 블록: skip connection을 통해서 전달된 x(identity) mapping을 더함 & 직전 블록의 정보 받음    
-Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이전 블록의 정보도 넘겨받음    
-> 
-`resdual 블록에서의 + vs. Dense 블록에서의 concatenation`          
-- summation(+) 연산: 두 신호를 합침     
-- concatenation 연산: (channel은 늘어나지만) 신호가 보존되어있음. 따라서 하위 정보 이용시 용이    
-
-### DenseNet Summary
+## Model Keypoint
 
 - 최대한의 정보 흐름을 보장하기 위해서, **모든 layer**를 각각 **직접 연결**
 - **L(L+1)/2**번의 **direct connections**이 이루어짐   
@@ -28,7 +9,7 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
 
 - ***ResNet***은 identity transformation을 더해서(summation) **later layer로부터 early layer로의 gradient flow가 직접 연결된다는 장점**이 있지만, **identity transformation과 출력 H(x−1)이 summation됨에 따라 information flow를 방해**할 수 있다.  
 
-    - gradient가 흐르게 된다는 점은 도움이 되지만, forward pass에서 보존되어야 하는 정보들이 **summation을 통해 변경되어 보존되지 못할 수 있다**는 의미이다. (DenseNet은 concatenation을 통해 그대로 보존)  
+- gradient가 흐르게 된다는 점은 도움이 되지만, forward pass에서 보존되어야 하는 정보들이 **summation을 통해 변경되어 보존되지 못할 수 있다**는 의미이다. (DenseNet은 concatenation을 통해 그대로 보존)  
     
 - ***DenseNet***은 feature map을 그대로 보존하면서, feature map의 일부를 layer에 **concatenation** → 네트워크에 **더해질 information**과 **보존되어야 할 information**을 분리해서 처리 → information 보존
 
@@ -53,7 +34,18 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
 
 </div>
 </details>
+   
+## Architecture
+<p align="center">
+<img src="https://github.com/convinsight/ai-tech-study-archive/blob/main/jeongsu/assets/CV_01_ImageClassification02_12.png" width="60%"/>
+</p>
 
+> Resdual 블록: skip connection을 통해서 전달된 x(identity) mapping을 더함 & 직전 블록의 정보 받음    
+Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이전 블록의 정보도 넘겨받음    
+> 
+`resdual 블록에서의 + vs. Dense 블록에서의 concatenation`          
+- summation(+) 연산: 두 신호를 합침     
+- concatenation 연산: (channel은 늘어나지만) 신호가 보존되어있음. 따라서 하위 정보 이용시 용이    
 
 ## DenseNet
 
