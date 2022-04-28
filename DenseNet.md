@@ -313,3 +313,8 @@ Dense 블록: channel 축 기준으로 concatenation & 직전 블록/훨씬 이�
 
 </div>
 </details>
+
+> reference      
+>
+논문 | https://arxiv.org/abs/1608.06993   
+참고자료 | https://csm-kr.tistory.com/10
