@@ -27,6 +27,7 @@
   * [Beit](https://github.com/convinsight/ai-tech-study-archive/wiki/Beit)
   * [HRNet](https://github.com/convinsight/ai-tech-study-archive/wiki/HRNet)
   * [Unet++](https://github.com/convinsight/ai-tech-study-archive/wiki/Unetplusplus)
+  * [UPerNet](https://github.com/convinsight/ai-tech-study-archive/wiki/UPerNet)
 * [Instance Segmentation](https://github.com/convinsight/ai-tech-study-archive/wiki/InstanceSegmentation)
 * [Panoptic Segmentation](https://github.com/convinsight/ai-tech-study-archive/wiki/PanopticSegmentation)
 
