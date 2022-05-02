@@ -1,4 +1,4 @@
-scene recognition, object detection, texture recognition, material recognition task를 동시에 해결하는 framework를 제안했다.
+scene recognition, object detection, texture recognition, material recognition task를 동시에 해결하는 framework를 제안
 
 ## Model Keypoint
 * FPN
