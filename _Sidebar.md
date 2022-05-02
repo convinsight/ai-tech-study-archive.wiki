@@ -10,24 +10,27 @@
 * [GoogLeNet](https://github.com/convinsight/ai-tech-study-archive/wiki/GoogLeNet)   
 * [ResNet](https://github.com/convinsight/ai-tech-study-archive/wiki/ResNet)      
 * [DenseNet](https://github.com/convinsight/ai-tech-study-archive/wiki/DenseNet) 
-
-   
-## **Semantic Segmentation**   
-* [Overview](https://github.com/convinsight/ai-tech-study-archive/wiki/Segmentation-Overview)   
-* [Beit](https://github.com/convinsight/ai-tech-study-archive/wiki/Beit)
-* [HRNet](https://github.com/convinsight/ai-tech-study-archive/wiki/HRNet)
-* [Unet++](https://github.com/convinsight/ai-tech-study-archive/wiki/Unetplusplus)
   
 ## **Object detection**  
 * [Overview](https://github.com/convinsight/ai-tech-study-archive/wiki/Object-detection-Overview)  
-* [Single-stage detector](https://github.com/convinsight/ai-tech-study-archive/wiki/Single-stage-detector)  
+* Single-stage detector
   * [Yolo](https://github.com/convinsight/ai-tech-study-archive/wiki/Yolo)
   * [SSD](https://github.com/convinsight/ai-tech-study-archive/wiki/SSD)
-* [Two-stage detector](https://github.com/convinsight/ai-tech-study-archive/wiki/Two-stage-detector)  
+* Two-stage detector
   * [RCNN](https://github.com/convinsight/ai-tech-study-archive/wiki/RCNN)
   * [Fast-RCNN](https://github.com/convinsight/ai-tech-study-archive/wiki/Fast-RCNN)
   * [Faster-RCNN](https://github.com/convinsight/ai-tech-study-archive/wiki/Faster-RCNN)
-    
+
+## **Segmentation**   
+* [Overview](https://github.com/convinsight/ai-tech-study-archive/wiki/Segmentation-Overview)
+* Semantic Segmentation    
+  * [Beit](https://github.com/convinsight/ai-tech-study-archive/wiki/Beit)
+  * [HRNet](https://github.com/convinsight/ai-tech-study-archive/wiki/HRNet)
+  * [Unet++](https://github.com/convinsight/ai-tech-study-archive/wiki/Unetplusplus)
+* Instance Segmentation
+* Panoptic Segmentation
+
+
 **Human Pose Estimation**    
    
 **CNN Visualization**    
