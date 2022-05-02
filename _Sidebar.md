@@ -12,11 +12,11 @@
 * [DenseNet](https://github.com/convinsight/ai-tech-study-archive/wiki/DenseNet) 
 
    
-## **Segmentation**   
+## **Semantic Segmentation**   
 * [Overview](https://github.com/convinsight/ai-tech-study-archive/wiki/Segmentation-Overview)   
-* [Semantic segmentation](https://github.com/convinsight/ai-tech-study-archive/wiki/Semantic-segmentation)   
-* [Instance segmentation](https://github.com/convinsight/ai-tech-study-archive/wiki/Instance-segmentation)   
-* [Panoptic segmentation](https://github.com/convinsight/ai-tech-study-archive/wiki/Panoptic-segmentation)
+* [Beit](https://github.com/convinsight/ai-tech-study-archive/wiki/Beit)
+* [HRNet](https://github.com/convinsight/ai-tech-study-archive/wiki/HRNet)
+* [Unet++](https://github.com/convinsight/ai-tech-study-archive/wiki/Unetplusplus)
   
 ## **Object detection**  
 * [Overview](https://github.com/convinsight/ai-tech-study-archive/wiki/Object-detection-Overview)  
