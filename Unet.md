@@ -1,4 +1,4 @@
-Biomedical 분야에서 이미지 분할(Image Segmentation)을 목적으로 제안된
+Biomedical 분야에서 Image Segmentation 을 목적으로 제안된
 End-to-End 방식의 Fully-Convolutional Network 기반 모델
 
 ## Model Keypoint
