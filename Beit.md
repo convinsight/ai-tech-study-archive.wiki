@@ -8,18 +8,15 @@
 # Architecture
 <img width="929"  src="https://user-images.githubusercontent.com/47911773/166193073-e187a0b4-29a5-40c5-a1c7-91429479a046.png">
 
-...
 
 ## DALL-E tokenizer
-* 
 
 
 ## Decoder
-* 
+
 
 ## Pre-Training BEIT : Masked Image Modeling(MIM)
-* 
-*
+
 
 
 # Experiments  
